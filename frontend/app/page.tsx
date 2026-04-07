@@ -27,10 +27,10 @@ export default function Home() {
     formData.append("file", file);
 
     try {
+      // Note: Remember to update this URL to your Render URL later!
       const response = await axios.post("http://127.0.0.1:8000/predict", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      // Backend returns: { prediction: {label, confidence}, ai_data: "..." }
       setResult(response.data);
     } catch (err: any) {
       console.error(err);
@@ -41,55 +41,59 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col w-full text-foreground">
-      <div className="absolute top-4 right-4 md:top-8 md:right-8 z-50 flex gap-3">
-        {/* FIX 1: Access ai_data string directly */}
+    <div className="relative min-h-screen flex flex-col items-center w-full text-foreground overflow-x-hidden">
+      
+      {/* Top Action Bar */}
+      <div className="fixed top-4 right-4 md:top-6 md:right-10 z-50 flex gap-3">
         {result?.ai_data && <VoiceAssistant text={result.ai_data} />}
         <DarkToggle />
       </div>
 
-      <main className="flex-1 w-full max-w-7xl mx-auto p-4 md:p-8 flex flex-col gap-8 md:gap-12">
+      {/* Main Content Container - Restricted width for better scaling */}
+      <main className="w-full max-w-6xl px-4 py-8 md:py-12 flex flex-col gap-8 md:gap-10">
         
-        <header className="text-center space-y-4 mt-8 md:mt-4">
-          <div className="inline-flex items-center justify-center p-4 bg-white/20 dark:bg-black/20 rounded-2xl mb-2 backdrop-blur-md shadow-sm">
-            <span className="text-4xl md:text-5xl drop-shadow-md">🌍</span>
+        {/* Header Section */}
+        <header className="text-center space-y-3 mt-4">
+          <div className="inline-flex items-center justify-center p-3 bg-white/20 dark:bg-black/20 rounded-2xl mb-1 backdrop-blur-md shadow-sm">
+            <span className="text-3xl md:text-4xl">🌍</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-green-700 to-emerald-500 dark:from-green-400 dark:to-emerald-300">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-green-700 to-emerald-500 dark:from-green-400 dark:to-emerald-300">
             EcoVision AI
           </h1>
+          <p className="text-sm md:text-base opacity-70 font-medium">Smart Waste Detection & Sustainability Guide</p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start w-full">
+        {/* Action Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          <div className="lg:col-span-5 w-full glass p-6 md:p-8 shadow-xl relative overflow-hidden group border border-white/40 dark:border-white/10">
-            <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-green-400 to-emerald-600"></div>
-            <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
-              <span className="bg-green-100 dark:bg-green-900/50 p-2 rounded-lg">📷</span> Scanner
+          {/* Scanner Card (Left Side) */}
+          <div className="lg:col-span-5 w-full glass p-5 md:p-6 shadow-xl relative overflow-hidden border border-white/40 dark:border-white/10">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-400 to-emerald-600"></div>
+            <h2 className="text-xl font-bold mb-5 flex items-center gap-3">
+              <span className="bg-green-100 dark:bg-green-900/50 p-1.5 rounded-lg text-lg">📷</span> Scanner
             </h2>
             <CameraUpload onUpload={handleImageUpload} />
-            {error && <p className="text-red-500 mt-4 text-center font-bold">{error}</p>}
+            {error && <p className="text-red-500 mt-4 text-center text-sm font-bold animate-shake">{error}</p>}
           </div>
 
+          {/* Results Area (Right Side) */}
           <div className="lg:col-span-7 w-full flex flex-col gap-6">
             {isLoading ? (
-              <Loader />
+              <div className="glass p-12"><Loader /></div>
             ) : !result ? (
-              <div className="glass h-full min-h-[400px] flex flex-col items-center justify-center p-8 text-center border-2 border-dashed border-green-500/30 opacity-80">
-                <div className="text-6xl mb-6 opacity-60 animate-pulse">♻️</div>
-                <h3 className="text-2xl font-bold mb-2">Awaiting Analysis...</h3>
-                <p className="opacity-60 max-w-sm">Upload an image to generate an AI breakdown.</p>
+              <div className="glass min-h-[350px] flex flex-col items-center justify-center p-8 text-center border-2 border-dashed border-green-500/20">
+                <div className="text-5xl mb-4 opacity-40 animate-bounce">♻️</div>
+                <h3 className="text-xl font-bold mb-1">Awaiting Analysis</h3>
+                <p className="text-sm opacity-50 max-w-xs">Scan or upload an item to see its environmental impact.</p>
               </div>
             ) : (
-              <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 space-y-6">
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
                 <Dashboard result={result} />
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <ResultCard result={result} />
-                  {/* FIX 2: Pass only the label string, NOT result.prediction */}
                   <EcoScore wasteType={result.prediction.label} />
                 </div>
-                {/* FIX 3: Pass only the label string */}
                 <SmartInsights wasteType={result.prediction.label} />
-                {/* FIX 4: Backend key is ai_data */}
                 <AIChat text={result.ai_data} />
               </div>
             )}
@@ -97,8 +101,8 @@ export default function Home() {
         </div>
       </main>
 
-      <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[100]">
-        {/* FIX 5: Backend key is ai_data */}
+      {/* ChatBot Trigger */}
+      <div className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[100]">
         <ChatBot text={result?.ai_data} />
       </div>
     </div>
