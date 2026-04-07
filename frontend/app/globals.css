@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* 🌍 Root Theme (Light Mode) */
+:root {
+  --background: #dcfce7;
+  --foreground: #171717;
+}
+
+/* 🌙 Dark Mode (Controlled by your DarkToggle button) */
+.dark {
+  --background: #020617;
+  --foreground: #ededed;
+}
+
+/* 🎨 Body Styling */
+body {
+  background: linear-gradient(to bottom right, #dcfce7, #bbf7d0, #86efac);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* 🌙 Dark mode body background */
+.dark body {
+  background: linear-gradient(to bottom right, #0f172a, #020617);
+}
+
+/* ✨ Smooth transitions for the toggle */
+* {
+  transition: background 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 🧊 Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+}
+
+/* 🌙 Dark mode Glass effect */
+.dark .glass {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 🎯 Button styling */
+button {
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 🧪 Input styling */
+input {
+  outline: none;
+}
+
+/* 🧊 Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22c55e;
+  border-radius: 10px;
+}
