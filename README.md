@@ -68,11 +68,6 @@ npm run dev
 
 
 
-Gemini said
-Since this is your 8th-semester engineering project, your README should do more than just list features—it needs to explain the architecture and the technical problem you are solving. This makes it look like a high-level engineering effort rather than just a simple website.
-
-Replace the content in your GitHub README.md with this Optimized Version. It includes a "How it Works" section which is great for viva/presentation prep!
-
 Markdown
 # 🌍 EcoVision AI: Intelligent Waste Management System
 **8th Semester Major Project | AI-Powered Sustainability Assistant**
